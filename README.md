@@ -18,24 +18,27 @@ Reconnue par la lecture intégrale de six sketches (Objets 1, 17 Making-Of, 19, 
 ## Les ajouts de l'automatisation
 
 - **La graine** (`randomSeed` = numéro de l'objet) rend chaque rendu reproductible à l'identique ; la page sans paramètre `graine` retrouve le comportement libre des originaux.
-- **Le cycle de variation** du mode déterministe se prolonge par l'indice `(numero + 1) mod 4` sur le cycle cercle → carré → triangle → losange : il redonne cercle pour 47 et carré pour 48, et donne triangle pour 149. **Écart documenté par l'étude de sérialisation** (voir la section suivante) : dans la série réelle, la variation de la grille avançait de proche en proche, une cellule à la fois, le triangle entrant par la rangée du bas (Objet 44) avant de gagner ses voisines ; le cycle global reste le mécanisme du mode déterministe pris isolément, et la continuation officielle de la série passe par le mode sériel graduel.
+- **Le cycle de variation** du mode déterministe se prolonge par l'indice `(numero + 1) mod 4` sur le cycle cercle → carré → triangle → losange : il redonne cercle pour 47 et carré pour 48, et donne triangle pour 149. **Écart documenté par l'étude de sérialisation** (voir la section suivante) : dans la série réelle, la variation de la grille avançait de proche en proche, une cellule à la fois, le triangle entrant par la rangée du bas (Objet 44) avant de gagner ses voisines ; le cycle global reste le mécanisme du mode déterministe pris isolément, et la continuation officielle de la série passe par le mode sériel à cadre fixe.
 - **Le mode mixte** compose la grille colorée du gabarit avec les triangles d'encre en contour et la forme de variation pleine encre. Il demeure un outil d'exploration ; la consigne de Jackson du 20 décembre 2026 (07:25) écarte les mélanges de processus de la continuation de la série.
 
-## Le mode sériel graduel — continuer depuis le dernier fait
+## Le mode sériel à cadre fixe — continuer le processus du dernier segment
 
-L'étude de sérialisation menée sur 55 exports de la série (document de chantier, section « Sérialisation — loi de gradualité ») dégage la loi de la série : à l'intérieur d'un régime, **un seul paramètre bouge à la fois** ; les nouveautés entrent en marge et en petit, puis grandissent lentement (le triangle : point solitaire à l'Objet 21, rangée du bas de la grille à l'Objet 44 ; les lignes : deux à l'Objet 125, champ entier au segment 138–147) ; les dérives continues avancent par pas réguliers (le carré des Objets 4 à 9 perd environ la moitié de son côté à chaque pas).
+Le dernier segment de la série (Objets 138–147) vit d'un processus à **paramètres fixes et randomisations** : chaque numéro re-tire sa composition dans un cadre stable. La remarque de Jackson du 20 décembre 2026 (07:37) a posé la règle de la continuation : les codes « possèdent des paramètres fixes pour des randomisations » — la gradualité porte sur le cadre, qui dérive très lentement, et chaque numéro tire une composition nouvelle. Le premier mode sériel construit ici (composition figée de l'Objet 147 et micro-dérives sur son image : quatre images quasi égales) a été retiré de la continuation et remplacé par le mode `seriel-cadre`.
 
-Le mode `seriel` applique cette loi à la continuation, depuis le **dernier fait réel, l'Objeto 147** (segment 138–147 : cercles libres et lignes diagonales aux couleurs élargies) :
+**Le cadre du segment**, formalisé depuis l'étude complète des 76 codes de la série (récupérés par l'API publique de l'éditeur p5.js, corpus dans `references/codes-sketches/`) et les mesures des exports réels 138–147 (document de chantier, sections « Étude des codes » et 8). Chaque paramètre cite sa source :
 
-- `ETAT_147` : l'état paramétrique de l'Objet 147, reconstruit depuis son export réel — trois cercles mesurés (centres, diamètres, couleurs échantillonnées) et dix lignes (géométrie relevée sur le fichier). Écart de la reconstruction avec l'export réel : 7,0 % de pixels, la composition, la palette et l'ordre de dessin fidèles.
-- `MUTATIONS_SERIELLES` : la table des mutations graduelles — **une seule mutation par numéro**, d'amplitude mesurée : 148, dérive de taille (le cercle jaune grandit, diamètre 100 → 110) ; 149, dérive de position (la ligne magenta glisse de 12 px) ; 150, dérive d'épaisseur (la diagonale orange passe de 46 à 52). L'état d'un numéro applique à l'état de base les mutations de tous les numéros précédents : la chaîne est déterministe de proche en proche, et chaque pas diffère du précédent de moins de 1 % de pixels (mesuré : 0,24 %, 0,92 %, 0,76 % ; cumul 147 → 150 : 1,92 %).
-- Les gestes futurs s'ajoutent à la table, un par numéro, en gardant des numéros de stabilisation entre deux nouveautés.
+- fond bleu du gabarit **(137, 207, 240)** — tous les codes de la série ;
+- **lignes libres dessinées avant les cercles** — ordre du `draw()` de l'Objet 93 : compte `lignes = int(random(1, 10))`, boucle `i <= lignes` (2 à 10 lignes ; l'Objet 147 en compte 10) ; extrémités `random(-unité, width + unité)` — les lignes débordent le champ d'une unité ; épaisseur : le code tire `randomGaussian(10, 20)`, les exports du segment mesurent une distribution épaissie (Objet 147 : 2 à 55, moyenne 26,8) — le cadre retient l'état mesuré du segment, `randomGaussian(27, 24)` borné à 2 ;
+- **cercles sur la grille 3 × 3 du gabarit** — la boucle de l'Objet 91 (Base), reprise à l'Objet 93 : centres à `width*{1/4, 2/4, 3/4}` et `height*{1/4, 2/4, 3/4}`, `chance = int(random(0, 2))`, case remplie si `chance == 0` (probabilité 1/2 ; 52 cases remplies sur 90 dans le segment), diamètre dans **[d, d/2, d/4]** par `int(random(0, 3))` ;
+- **couleurs** : trois familles tirées par `int(random(0, 3))`, chaque canal en gaussienne selon le code de l'Objet 93 — rouge [gauss(190, 30), gauss(12, 50), gauss(12, 50)], vert [gauss(25, 25), gauss(128, 30), gauss(25, 25)], jaune [gauss(255, 30), gauss(255, 30), gauss(25, 25)]. La palette élargie du segment (orange rouille, magenta, brun, lime) naît des canaux libres à fort écart.
+
+**Les dérives du cadre** (`DERIVES_CADRE`) — un paramètre par numéro, d'un pas minimal : 148, moyenne d'épaisseur des lignes 27 → 28 ; 149, écart des canaux libres de la famille rouge 50 → 52 ; 150, borne haute du compte de lignes int(random(1, 10)) → int(random(1, 11)). La composition de chaque numéro est tirée par les randomisations du cadre, graine = numéro : les Objetos 148, 149 et 150 sont trois compositions nouvelles, visiblement distinctes (16,8 % et 30,8 % de pixels différents entre numéros consécutifs) et visiblement de la même famille.
 
 ```bash
-node rendu.js --sortie=exports-test-seriel 147:seriel 148:seriel 149:seriel 150:seriel
+node rendu.js --sortie=exports-test-seriel 148:seriel-cadre 149:seriel-cadre 150:seriel-cadre
 ```
 
-Sur la décision de Jackson du 20 décembre 2026 (07:25 : « Change ces images ; elles ne sont pas bien inscrites dans la continuité »), les successeurs graduels 148, 149 et 150 ont **remplacé** dans Drive Design > Objetos les premiers rendus du générateur (modes mélangés), à identifiants et noms constants ; les rendus remplacés sont conservés dans `rendus-remplaces-20-dec-2026/`.
+Sur la décision de Jackson du 20 décembre 2026 (07:25), les Objetos 148, 149 et 150 vivent dans Drive Design > Objetos ; leur contenu a connu trois remplacements successifs le même jour — les modes mélangés du matin, puis la composition figée, puis un premier tirage à cadre fixe mesuré sur les seuls exports — avant la forme fondée sur l'étude complète des codes : le cadre de l'Objet 93, tirages nouveaux, dérive lente du cadre. Les rendus remplacés sont conservés dans `rendus-remplaces-20-dec-2026/` (sous-dossiers `composition-figee/` et `tirage-premier-cadre/`).
 
 ## Usage
 
@@ -57,7 +60,7 @@ node rendu.js 148:aleatoire 149:deterministe 150:mixte
 node test.js   # grammaire + rendu + contrôles des trois objets de test
 ```
 
-Les rendus partent dans `exports-test/` sous le nom de la série, « Objeto N.png » (le mode sériel écrit dans `exports-test-seriel/`). La première série de test — **Objeto 148 (aléatoire), Objeto 149 (déterministe), Objeto 150 (mixte)** — a été déposée au dossier Design > Objetos le 20 décembre 2026, puis remplacée le même jour par les successeurs graduels du mode sériel, sur la décision de Jackson (voir la section du mode sériel).
+Les rendus partent dans `exports-test/` sous le nom de la série, « Objeto N.png » (le mode sériel écrit dans `exports-test-seriel/`). La première série de test — **Objeto 148 (aléatoire), Objeto 149 (déterministe), Objeto 150 (mixte)** — a été déposée au dossier Design > Objetos le 20 décembre 2026, puis remplacée le même jour, en deux temps, par les successeurs du mode sériel — la forme finale étant le tirage à cadre fixe (voir la section du mode sériel à cadre fixe).
 
 ## Chaîne de publication visée
 

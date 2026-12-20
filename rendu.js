@@ -9,7 +9,7 @@
 //
 // Usage : node rendu.js 148:aleatoire 149:deterministe 150:mixte
 //         (graine par défaut = numéro ; sortie dans exports-test/)
-//         node rendu.js --sortie=exports-test-seriel 147:seriel 148:seriel …
+//         node rendu.js --sortie=exports-test-seriel 148:seriel-cadre 149:seriel-cadre …
 //         (l'option --sortie=DIR choisit le dossier de sortie)
 // Chaque objet produit une ligne JSON de rapport sur la sortie standard.
 // —————————————————————————————————————————————————————————————————————————————
