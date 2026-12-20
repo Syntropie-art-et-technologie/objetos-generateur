@@ -2,7 +2,7 @@
 
 **Syntropie · Art et Technologie** — générateur fidèle au gabarit de la série *Objetos* de Jackson Cardoso Leite, construit pour l'automatisation de la publication de la série.
 
-La série vit en deux ensembles qui se répondent : **76 sketches** sur editor.p5js.org (compte « cardosoleite99 » : 75 numérotés de 1 à 93, plus « Objet 17 (Making-Of) ») et **146 exports PNG** au dossier Drive Design > Objetos (« Objeto 1.png » à « Objeto 147.png », le n° 22 sans export). Ce dépôt outille la suite de la série : génération paramétrée par le numéro, rendu automatisé en PNG 800 × 1000 au nom de la série, chaîne prête pour le dépôt Drive et la publication Instagram.
+La série vit en deux ensembles qui se répondent : **76 sketches** sur editor.p5js.org (75 numérotés de 1 à 93, plus « Objet 17 (Making-Of) ») et **149 exports PNG** (« Objeto 1.png » à « Objeto 150.png », le n° 22 sans export). Ce dépôt outille la suite de la série : génération paramétrée par le numéro, rendu automatisé en PNG 800 × 1000 au nom de la série, chaîne prête pour la collection et la publication.
 
 ## La grammaire reconnue
 
@@ -38,7 +38,7 @@ Le dernier segment de la série (Objets 138–147) vit d'un processus à **param
 node rendu.js --sortie=exports-test-seriel 148:seriel-cadre 149:seriel-cadre 150:seriel-cadre
 ```
 
-Sur la décision de Jackson du 20 décembre 2026 (07:25), les Objetos 148, 149 et 150 vivent dans Drive Design > Objetos ; leur contenu a connu trois remplacements successifs le même jour — les modes mélangés du matin, puis la composition figée, puis un premier tirage à cadre fixe mesuré sur les seuls exports — avant la forme fondée sur l'étude complète des codes : le cadre de l'Objet 93, tirages nouveaux, dérive lente du cadre. Les rendus remplacés sont conservés dans `rendus-remplaces-20-dec-2026/` (sous-dossiers `composition-figee/` et `tirage-premier-cadre/`).
+Les Objetos 148, 149 et 150 prolongent la série depuis le 20 décembre 2026 ; leur contenu a connu trois remplacements successifs le même jour — les modes mélangés du matin, puis la composition figée, puis un premier tirage à cadre fixe mesuré sur les seuls exports — avant la forme fondée sur l'étude complète des codes : le cadre de l'Objet 93, tirages nouveaux, dérive lente du cadre.
 
 ## Usage
 
@@ -60,10 +60,12 @@ node rendu.js 148:aleatoire 149:deterministe 150:mixte
 node test.js   # grammaire + rendu + contrôles des trois objets de test
 ```
 
-Les rendus partent dans `exports-test/` sous le nom de la série, « Objeto N.png » (le mode sériel écrit dans `exports-test-seriel/`). La première série de test — **Objeto 148 (aléatoire), Objeto 149 (déterministe), Objeto 150 (mixte)** — a été déposée au dossier Design > Objetos le 20 décembre 2026, puis remplacée le même jour, en deux temps, par les successeurs du mode sériel — la forme finale étant le tirage à cadre fixe (voir la section du mode sériel à cadre fixe).
+Les rendus partent dans `exports-test/` sous le nom de la série, « Objeto N.png » (le mode sériel écrit dans `exports-test-seriel/`). La première série de test — **Objeto 148 (aléatoire), Objeto 149 (déterministe), Objeto 150 (mixte)** — a été remplacée le même jour, en deux temps, par les successeurs du mode sériel — la forme finale étant le tirage à cadre fixe (voir la section du mode sériel à cadre fixe).
 
 ## Chaîne de publication visée
 
-génération (ce dépôt) → export PNG 800 × 1000 → dépôt Drive Design > Objetos → publication Instagram sur @syntropie_art.et.technologie selon le pattern du compte (reconnaissance du pattern à la liaison du compte) → circulation vers l'Univers Syntropie.
+génération (ce dépôt) → export PNG 800 × 1000 → dépôt dans la collection de la série → publication Instagram sur @syntropie_art.et.technologie selon le pattern du compte → circulation vers l'Univers Syntropie.
 
-Document de chantier : Syntropie > IA, dossier 06 Site et communication, `objetos-automatisation-publication-20-dec-2026.md`.
+## Licence et droits
+
+Le **moteur** de ce dépôt — le générateur, le rendu automatisé et ses tests — est publié sous licence MIT (fichier `LICENSE`). Les **œuvres** de la série *Objetos* — les images générées, leurs compositions et les exports de référence réunis dans `references/` — restent la propriété de Jackson Cardoso Leite : © Jackson Cardoso Leite, tous droits réservés. La licence du moteur couvre le code ; les œuvres qu'il produit gardent leur régime propre.

@@ -305,6 +305,56 @@ const DERIVES_CADRE = [
     numero: 150,
     geste: 'Dérive du cadre — la borne haute du compte de lignes monte d\u2019un pas : int(random(1, 10)) → int(random(1, 11)).',
     appliquer(c) { c.lignesMax = 11; }
+  },
+  // La série Instagram n° 1 « Gradation » (dossier 06, document
+  // instagram-serie-1-gradation-20-dec-2026.md) prolonge la table :
+  // chaque numéro de 151 à 159 porte exactement une dérive nouvelle,
+  // un paramètre, un pas minimal, en rotation sur les familles du
+  // cadre — la même discipline que les pas 148–150.
+  {
+    numero: 151,
+    geste: 'Dérive du cadre — la plus petite taille de cercle avance d\u2019un pas : d/4 = 50 → 55.',
+    appliquer(c) { c.taillesCercles = [200, 100, 55]; }
+  },
+  {
+    numero: 152,
+    geste: 'Dérive du cadre — l\u2019écart du canal central de la famille verte s\u2019élargit d\u2019un pas : randomGaussian(128, 30) → randomGaussian(128, 32).',
+    appliquer(c) { c.familles[1][1][1] = 32; }
+  },
+  {
+    numero: 153,
+    geste: 'Dérive du cadre — la borne basse du compte de lignes monte d\u2019un pas : int(random(1, 11)) → int(random(2, 11)).',
+    appliquer(c) { c.lignesMin = 2; }
+  },
+  {
+    numero: 154,
+    geste: 'Dérive du cadre — l\u2019écart des épaisseurs de lignes s\u2019élargit d\u2019un pas : sigma 24 → 25.',
+    appliquer(c) { c.epaisseurSigma = 25; }
+  },
+  {
+    numero: 155,
+    geste: 'Dérive du cadre — l\u2019écart des canaux libres de la famille jaune s\u2019élargit d\u2019un pas : randomGaussian(25, 25) → randomGaussian(25, 27).',
+    appliquer(c) { c.familles[2][2][1] = 27; }
+  },
+  {
+    numero: 156,
+    geste: 'Dérive du cadre — la moyenne d\u2019épaisseur des lignes avance d\u2019un second pas, espacé du premier : 28 → 29.',
+    appliquer(c) { c.epaisseurMoyenne = 29; }
+  },
+  {
+    numero: 157,
+    geste: 'Dérive du cadre — la taille médiane de cercle avance d\u2019un pas : d/2 = 100 → 105.',
+    appliquer(c) { c.taillesCercles = [200, 105, 55]; }
+  },
+  {
+    numero: 158,
+    geste: 'Dérive du cadre — la moyenne du canal principal de la famille rouge avance d\u2019un pas : randomGaussian(190, 30) → randomGaussian(192, 30).',
+    appliquer(c) { c.familles[0][0][0] = 192; }
+  },
+  {
+    numero: 159,
+    geste: 'Dérive du cadre — la probabilité de remplissage de la grille se densifie d\u2019un pas : 1/2 → 0,55.',
+    appliquer(c) { c.probabiliteCercle = 0.55; }
   }
 ];
 
