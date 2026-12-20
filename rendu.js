@@ -9,6 +9,8 @@
 //
 // Usage : node rendu.js 148:aleatoire 149:deterministe 150:mixte
 //         (graine par défaut = numéro ; sortie dans exports-test/)
+//         node rendu.js --sortie=exports-test-seriel 147:seriel 148:seriel …
+//         (l'option --sortie=DIR choisit le dossier de sortie)
 // Chaque objet produit une ligne JSON de rapport sur la sortie standard.
 // —————————————————————————————————————————————————————————————————————————————
 'use strict';
@@ -19,7 +21,7 @@ const path = require('path');
 const puppeteer = require('puppeteer');
 
 const RACINE = __dirname;
-const SORTIE = path.join(RACINE, 'exports-test');
+let SORTIE = path.join(RACINE, 'exports-test');
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.md': 'text/markdown' };
 
@@ -64,12 +66,15 @@ async function rendreObjet(page, baseUrl, numero, mode) {
 }
 
 async function main() {
-  const demandes = process.argv.slice(2).map((a) => {
+  const args = process.argv.slice(2);
+  const optSortie = args.find((a) => a.startsWith('--sortie='));
+  if (optSortie) SORTIE = path.join(RACINE, optSortie.split('=')[1]);
+  const demandes = args.filter((a) => !a.startsWith('--')).map((a) => {
     const [n, m] = a.split(':');
     return { numero: parseInt(n, 10), mode: m || 'aleatoire' };
   });
   if (!demandes.length) {
-    console.error('Usage : node rendu.js 148:aleatoire 149:deterministe 150:mixte');
+    console.error('Usage : node rendu.js [--sortie=DIR] 148:aleatoire 149:deterministe 150:mixte');
     process.exit(2);
   }
   fs.mkdirSync(SORTIE, { recursive: true });

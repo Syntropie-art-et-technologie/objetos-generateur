@@ -21,7 +21,10 @@
 //     3 rangées, ligne séparatrice verticale à width/2, formes en encre
 //     seule, une seule forme varie d'un numéro à l'autre au centre-gauche.
 //
-// Paramètres d'URL : ?n=148&mode=aleatoire|deterministe|mixte&graine=148
+// Paramètres d'URL : ?n=148&mode=aleatoire|deterministe|mixte|seriel&graine=148
+// Le mode « seriel » continue la série depuis son dernier fait réel,
+// l'Objeto 147 : état paramétrique reconstruit de cet export, puis une
+// seule mutation mesurée par numéro (voir la section Mode sériel).
 // La graine (randomSeed) est l'ajout de l'automatisation : elle rend
 // chaque rendu reproductible à l'identique. Les sketches originaux
 // vivent sans graine ; le mode interactif sans paramètre « graine »
@@ -59,6 +62,8 @@ function setup() {
   strokeWeight(UNITE / 75);
   if (PARAMS.mode === 'deterministe') {
     compositionDeterministe(PARAMS.numero);
+  } else if (PARAMS.mode === 'seriel') {
+    compositionSerielle(PARAMS.numero);
   } else if (PARAMS.mode === 'mixte') {
     compositionMixte(PARAMS.numero);
   } else {
@@ -211,6 +216,119 @@ function compositionMixte(numero) {
   fill(ENCRE[0], ENCRE[1], ENCRE[2]);
   noStroke();
   dessinerForme(formeVariation(numero), 3 * width / 4, height / 2);
+}
+
+// —————————————————————————————————————————————————————————————————————————————
+// Mode sériel graduel — la continuation de la série depuis son dernier fait
+//
+// Consigne de Jackson (20 décembre 2026, 07:23 et 07:25) : la séquence se
+// respecte ; les changements viennent de forme gradative, sans changements
+// brusques ; la continuation part du dernier fait réel — l'Objeto 147 et
+// le processus exact qui l'a produit — et chaque numéro suivant applique
+// un changement minimal unique, les nouveautés entrant très lentement.
+//
+// L'étude de sérialisation (document de chantier, section « Sérialisation
+// — loi de gradualité ») dégage la loi historique de la série : à
+// l'intérieur d'un régime, un seul paramètre bouge à la fois ; les
+// nouveautés entrent en marge et en petit, puis grandissent lentement
+// (le triangle : point solitaire à l'Objet 21, rangée du bas de la grille
+// à l'Objet 44, moitié des cellules à l'Objet 51 ; les lignes : deux à
+// l'Objet 125, champ entier au segment 138–147) ; les dérives continues
+// avancent par petits pas réguliers (le carré des Objets 4 à 9 perd
+// environ la moitié de son côté à chaque pas).
+//
+// Le segment 138–147 vit du processus « cercles libres et lignes
+// diagonales aux couleurs élargies » : chaque numéro historique y est un
+// tirage complet de la même grammaire. La continuation resserre la loi à
+// son expression la plus stricte : l'état paramétrique de l'Objeto 147,
+// reconstruit depuis son export réel (mesures : centres, diamètres et
+// couleurs échantillonnés sur le fichier), puis UNE mutation par numéro,
+// tirée de la table ci-dessous. La chaîne est déterministe de proche en
+// proche : l'état du numéro N applique à l'état de base les mutations des
+// numéros 148 à N, dans l'ordre. La graine reste le numéro, par cohérence
+// avec le reste du générateur ; le dessin sériel, entièrement décrit par
+// l'état, vit sans tirage aléatoire.
+// —————————————————————————————————————————————————————————————————————————————
+
+// État de l'Objeto 147, reconstruit depuis l'export réel du dossier Drive
+// Design > Objetos (800 × 1000, fond bleu). Ordre de dessin : les lignes
+// d'abord (extrémités arrondies), les cercles ensuite, pleins.
+const ETAT_147 = {
+  lignes: [
+    // Grande diagonale verte, du haut-droite vers le bas-gauche.
+    { x1: 670, y1: 0, x2: 72, y2: 1000, epaisseur: 22, couleur: [0, 140, 70] },
+    // Écho court de la diagonale verte, segment parallèle décalé.
+    { x1: 262, y1: 752, x2: 233, y2: 822, epaisseur: 18, couleur: [0, 140, 70] },
+    // Grande diagonale orange rouille, du bord gauche vers le bas.
+    { x1: -37, y1: 370, x2: 509, y2: 1010, epaisseur: 46, couleur: [190, 65, 0] },
+    // Bande jaune du coin haut-droit, entrée par le haut, sortie par la droite.
+    { x1: 590, y1: -15, x2: 815, y2: 155, epaisseur: 55, couleur: [255, 255, 30] },
+    // Bande jaune descendante, derrière le grand cercle, sortie en bas-droite.
+    { x1: 575, y1: -10, x2: 800, y2: 810, epaisseur: 55, couleur: [255, 255, 30] },
+    // Segment jaune dont l'extrémité arrondie paraît au-dessus du grand cercle.
+    { x1: 560, y1: 55, x2: 592, y2: 265, epaisseur: 40, couleur: [255, 255, 30] },
+    // Ligne magenta verticale, à droite du cercle jaune central.
+    { x1: 448, y1: 395, x2: 448, y2: 726, epaisseur: 20, couleur: [195, 45, 115] },
+    // Ligne rouge fine, du cercle jaune vers le grand cercle.
+    { x1: 388, y1: 462, x2: 562, y2: 328, epaisseur: 8, couleur: [200, 40, 30] },
+    // Deux lignes fines jaune pâle, traversées légères du champ.
+    { x1: 110, y1: 320, x2: 800, y2: 437, epaisseur: 2, couleur: [215, 238, 150] },
+    { x1: 228, y1: 414, x2: 738, y2: 617, epaisseur: 2, couleur: [215, 238, 150] }
+  ],
+  cercles: [
+    // Grand cercle vert foncé, haut-droite.
+    { x: 600, y: 250, d: 200, couleur: [40, 107, 0] },
+    // Cercle jaune central.
+    { x: 400, y: 500, d: 100, couleur: [255, 229, 16] },
+    // Cercle vert vif, bas-centre.
+    { x: 400, y: 750, d: 100, couleur: [9, 190, 16] }
+  ]
+};
+
+// La table des mutations graduelles : une entrée par numéro, un seul
+// geste par entrée, d'amplitude mesurée. Les gestes futurs s'ajoutent à
+// la suite, un par numéro, en gardant plusieurs numéros de stabilisation
+// entre deux nouveautés.
+const MUTATIONS_SERIELLES = [
+  {
+    numero: 148,
+    geste: 'Dérive de taille — le cercle jaune central grandit d\u2019un pas : diamètre 100 → 110.',
+    appliquer(e) { e.cercles[1].d = 110; }
+  },
+  {
+    numero: 149,
+    geste: 'Dérive de position — la ligne magenta glisse de 12 px vers la droite.',
+    appliquer(e) { e.lignes[6].x1 += 12; e.lignes[6].x2 += 12; }
+  },
+  {
+    numero: 150,
+    geste: 'Dérive d\u2019épaisseur — la diagonale orange rouille s\u2019épaissit d\u2019un pas : 46 → 52.',
+    appliquer(e) { e.lignes[2].epaisseur = 52; }
+  }
+];
+
+function etatSeriel(numero) {
+  const e = JSON.parse(JSON.stringify(ETAT_147));
+  for (const m of MUTATIONS_SERIELLES) {
+    if (numero >= m.numero) m.appliquer(e);
+  }
+  return e;
+}
+
+function compositionSerielle(numero) {
+  const etat = etatSeriel(numero);
+  strokeCap(ROUND);
+  for (const l of etat.lignes) {
+    stroke(l.couleur[0], l.couleur[1], l.couleur[2]);
+    strokeWeight(l.epaisseur);
+    line(l.x1, l.y1, l.x2, l.y2);
+  }
+  noStroke();
+  for (const c of etat.cercles) {
+    fill(c.couleur[0], c.couleur[1], c.couleur[2]);
+    circle(c.x, c.y, c.d);
+  }
+  strokeWeight(UNITE / 75);
 }
 
 // —————————————————————————————————————————————————————————————————————————————
