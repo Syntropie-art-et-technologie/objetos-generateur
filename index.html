@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objetos — Générateur · Syntropie</title>
+<style>
+  body { margin: 0; background: #101018; color: #e8e8f0;
+         font-family: Georgia, 'Times New Roman', serif;
+         display: flex; flex-direction: column; align-items: center; }
+  header { padding: 1.2rem 1rem 0.4rem; text-align: center; }
+  h1 { font-size: 1.3rem; font-weight: normal; margin: 0 0 0.2rem; }
+  p.sous-titre { margin: 0; color: #9a9ab0; font-size: 0.9rem; }
+  form { margin: 0.9rem 0; display: flex; gap: 0.6rem; flex-wrap: wrap;
+         justify-content: center; align-items: end; }
+  label { font-size: 0.8rem; color: #9a9ab0; display: flex; flex-direction: column; gap: 0.25rem; }
+  input, select, button { font: inherit; font-size: 0.9rem; padding: 0.3rem 0.5rem;
+         background: #1b1b28; color: #e8e8f0; border: 1px solid #3a3a52; border-radius: 4px; }
+  button { cursor: pointer; }
+  main { padding: 0.6rem 0 1.6rem; }
+  canvas { box-shadow: 0 0 40px rgba(0,0,0,0.55); }
+  footer { padding: 0 1rem 1.4rem; color: #9a9ab0; font-size: 0.85rem; text-align: center; }
+</style>
+<script src="lib/p5.min.js"></script>
+<script src="sketch.js"></script>
+</head>
+<body>
+<header>
+  <h1>Objetos — Générateur</h1>
+  <p class="sous-titre">Série de Jackson Cardoso Leite · gabarit reconnu aux sketches p5.js originaux · Syntropie</p>
+</header>
+<form id="params" method="get">
+  <label>Numéro
+    <input type="number" name="n" id="f-n" min="1" value="148">
+  </label>
+  <label>Mode
+    <select name="mode" id="f-mode">
+      <option value="aleatoire">Aléatoire (type Objet 93)</option>
+      <option value="deterministe">Déterministe (type Objets 47/48)</option>
+      <option value="mixte">Mixte</option>
+    </select>
+  </label>
+  <label>Graine (optionnel)
+    <input type="number" name="graine" id="f-graine" placeholder="reproductible">
+  </label>
+  <button type="submit">Générer</button>
+</form>
+<main id="toile"></main>
+<footer>
+  Touche « e » : exporter le PNG « Objeto N.png » (800 × 1000).
+  Le rendu automatisé passe par <em>rendu.js</em> (Node + Chromium headless).
+</footer>
+<script>
+  // Pré-remplit le formulaire depuis l'URL et rattache le canvas à <main>.
+  const q = new URLSearchParams(window.location.search);
+  if (q.get('n')) document.getElementById('f-n').value = q.get('n');
+  if (q.get('mode')) document.getElementById('f-mode').value = q.get('mode');
+  if (q.get('graine')) document.getElementById('f-graine').value = q.get('graine');
+  const ancienSetup = window.setup;
+  window.setup = function () {
+    ancienSetup();
+    const cnv = document.querySelector('canvas');
+    if (cnv) document.getElementById('toile').appendChild(cnv);
+  };
+</script>
+</body>
+</html>
